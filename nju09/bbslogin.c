@@ -12,13 +12,22 @@ bbslogin_main()
 	int n, t;
 	time_t dtime;
 	char filename[128], buf[256], id[20], pw[20], url[10], *ub = FIRST_PAGE; // main_page[STRLEN];
+	char hidden[8];
 	struct userec *x;
 	int ipmask;
 	html_header(3);
 	strsncpy(id, getparm("id"), 13);
 	strsncpy(pw, getparm("pw"), 13);
 	strsncpy(url, getparm("url"), 3);
+	strsncpy(hidden, getparam("hidden"), 8);
 	ipmask = atoi(getparm("ipmask"));
+
+	if (strcmp(hidden, BBSHIDDEN) != 0) {
+		char genbuf[120];
+		snprintf(genbuf, 120, "bot nju09 login %s from ip: %s", id, fromhost);
+		newtrace(genbuf);
+		http_fatal("Ãæ°ü»µÁË£¿");
+	}
 
 	if (loginok && strcasecmp(id, currentuser.userid) && !isguest) {
 		http_fatal

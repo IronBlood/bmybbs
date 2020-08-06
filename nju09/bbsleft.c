@@ -87,6 +87,7 @@ bbsleft_main()
 		     "<div style=\"text-align:center\">用户登录</div>\n"
 		     "帐号<input type=text name=id maxlength=12 size=8 class=inputuser><br>\n"
 		     "密码<input type=password name=pw maxlength=12 size=8 class=inputpwd><br>\n"
+			 "<input type='hidden' name='hidden' value='%s'>"
 		     //"范围<select name=ipmask class=1100>\n"
 		     //"<option value=0 selected>单IP</option>\n"
 		     //"<option value=1>2 IP</option>\n"
@@ -101,7 +102,7 @@ bbsleft_main()
 		     "<input type=submit class=sumbitshort value=登录>&nbsp;"
 		     "<input type=submit class=resetshort value=注册 onclick=\"{openreg();return false}\">"
 		     "&nbsp&nbsp<a target=f3 href='bbsfindpass' target='_blank' class=linkindex><br>找回帐号或密码</a><br>\n"
-		     "</form>\n");
+		     "</form>\n", BBSHIDDEN);
 	} else {
 		char buf[256] = "未注册用户";
 		printf("<a class=1100>用户: <a href=bbsqry?userid=%s target=f3>%s</a><br>",

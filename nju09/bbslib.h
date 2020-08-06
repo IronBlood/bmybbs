@@ -21,6 +21,8 @@
 #define HTMPATH "/home/apache/htdocs/bbs/"
 #define CSSPATH		"/images/"
 
+static const char* BBSHIDDEN = "forreal";
+
 struct WWWCACHE {
 	time_t www_version;
 	unsigned int www_visit;

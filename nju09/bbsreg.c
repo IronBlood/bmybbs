@@ -30,6 +30,7 @@ bbsreg_main()
 	printf
 	    ("<br><font color=green>其中 『 ID 』为您在本站所实际显示的用户名称，不可修改，请慎重填写.</font>");
 	printf("<form method=post action=bbsdoreg>\n");
+	print("<input type='hidden' name='hidden' value='%s'>", BBSHIDDEN);
 	printf("<table width=100%%>\n");
 	printf
 	    ("<tr><td align=right>*请输入ID  :<td align=left><input name=userid size=12 maxlength=12> (2-12字符, 必须全为英文字母)\n");

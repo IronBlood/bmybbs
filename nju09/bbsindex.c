@@ -259,8 +259,7 @@ void loginwindow()
 	     "/bbsreg', 'winREG', 'width=600,height=460,resizable=yes,scrollbars=yes');}\n"
 	     "function sf(){document.l.id.focus();}\n"
 	     "function st(){document.l.t.value=(new Date()).valueOf();}\n"
-	     "function lg(){self.location.href='/" SMAGIC
-	     "/bbslogin?id=guest&ipmask=8&t='+(new Date()).valueOf();}\n"
+		 "function lg(){document.querySelector(\"#usrname\").value = \"\"; document.querySelector(\"#pwd\").value = \"\"; document.querySelector(\"#login_btn\").click();}\n"
 	     "</script>\n");
 	printf("<link href=\"/images/oras.css\" rel=stylesheet type=text/css>\n");
 	printf("<title>欢迎光临 "MY_BBS_NAME"</title>");
@@ -294,6 +293,7 @@ void loginwindow()
                 "<td>&nbsp&nbsp&nbsp密码&nbsp&nbsp&nbsp</td>\n"
                 "<td><input name=pw type=password id=pwd style=\"font-size:11px;font-family:verdana\" size=10></td>\n"
                 "<td>&nbsp&nbsp&nbsp<input name=login_btn type=image id=login_btn src=\"images/index_log.gif\" width=40 height=18 border=0 onMouseOver=\"this.src='images/index_log2.gif'\" onMouseOut=\"this.src='images/index_log.gif'\"></td>\n"
+				"<input type='hidden' name='hidden' value='%s'>"
 	//add by liuche@BMY 20120205
 		"<td>&nbsp&nbsp&nbsp<a href='/" SMAGIC "/bbsfindpass' target='_blank' class=linkindex>找回用户名或密码？</a></td>\n"
 		"</form></tr></table>\n"
@@ -319,7 +319,7 @@ void loginwindow()
   //"本BBS隶属于：西安交通大学网络中心／中国教育科研网西北中心<br />"
   "开发维护：西安交通大学网络中心  BBS程序组</td></tr>"
 	"</tr>\n"
-"</table>"/*,login_link,login_pic*/);/* modified by linux 05.9.11 */
+"</table>"/*,login_link,login_pic*/, BBSHIDDEN);/* modified by linux 05.9.11 */
 	showannounce();
 	printf("<script>showloginpics(\"%s\")</script>",fourpics);
 	free(fourpics);		// 释放资源 by IronBlood 2014.10.22 其实此处快退出了，会自动释放的 :-)

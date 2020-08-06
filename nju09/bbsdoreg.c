@@ -367,6 +367,7 @@ bbsdoreg_main()
 	struct userec x;
 	char buf[256], filename[80], pass1[80], pass2[80], dept[80], phone[80],
 	    assoc[80], salt[3], words[1024], *ub = FIRST_PAGE;
+	char hidden[8];
 	int lockfd;
 	struct active_data act_data;
 	html_header(1);
@@ -383,7 +384,14 @@ bbsdoreg_main()
 	strsncpy(pass, getparm("pass"), PASS_LEN);
 #endif
 
+	strsncpy(hidden, getparm("hidden"), 8);
 	strsncpy(x.userid, getparm("userid"), 13);
+	if (strcmp(hidden, BBSHIDDEN) != 0) {
+		char genbuf[120];
+		snprintf(genbuf, 120, "bot nju09 register %s from ip: %s", x.userid, fromhost);
+		newtrace(genbuf);
+		http_fatal("Ãæ°ü»µÁË£¿");
+	}
 	strsncpy(pass1, getparm("pass1"), 13);
 	strsncpy(pass2, getparm("pass2"), 13);
 	strsncpy(x.username, getparm("username"), 32);
